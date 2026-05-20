@@ -1,0 +1,173 @@
+<html>
+  <head>
+    <script>
+      var saldo = 100.5; // Float
+      var nomeUsuario = "";
+      var extrato = [
+        "Depósito inicial: R$ 349.49",
+        "Enel: R$ -100.00",
+        "Compra: R$ -23.57",
+      ];
+
+      function inicio() {
+        if (nomeUsuario === "") {
+          nomeUsuario = prompt("Qual é o seu nome?");
+
+          if (nomeUsuario === null || nomeUsuario.trim() === "") {
+            alert("Por favor, informe um nome válido.");
+            return inicio();
+          }
+
+          alert("Olá " + nomeUsuario + ", é um prazer ter você por aqui!");
+        }
+
+        var escolha = parseInt(
+          prompt(
+            "Selecione uma opção:\n1.) Saldo\n2.) Extrato\n3.) Saque\n4.) Depósito\n5.) Transferência\n6.) Sair",
+          ),
+        );
+
+        switch (escolha) {
+          case 1:
+            ver_saldo();
+            break;
+
+          case 2:
+            ver_extrato();
+            break;
+
+          case 3:
+            fazer_saque();
+            break;
+
+          case 4:
+            fazer_deposito();
+            break;
+
+          case 5:
+            fazer_transferencia();
+            break;
+
+          case 6:
+            sair();
+            break;
+
+          default:
+            erro();
+            break;
+        }
+      }
+
+      function validar_senha() {
+        var senha = prompt("Informe sua senha:");
+
+        if (senha !== "3589") {
+          alert("Senha incorreta");
+          return validar_senha();
+        }
+
+        return true;
+      }
+
+      function ver_extrato() {
+        if (!validar_senha()) return inicio();
+
+        var mensagem = nomeUsuario + ", aqui está seu extrato:\n\n";
+
+        for (var i = 0; i < extrato.length; i++) {
+          mensagem += extrato[i] + "\n";
+        }
+
+        alert(mensagem);
+        inicio();
+      }
+
+      function ver_saldo() {
+        if (!validar_senha()) return inicio();
+
+        alert(nomeUsuario + ", seu saldo atual é: R$ " + saldo.toFixed(2));
+        inicio();
+      }
+
+      function fazer_deposito() {
+        var deposito = parseFloat(prompt("Qual o valor para depósito?"));
+
+        if (isNaN(deposito) || deposito <= 0) {
+          alert("Operação não autorizada");
+          return inicio();
+        } else {
+          saldo += deposito;
+
+          extrato.push("Depósito: R$ " + deposito.toFixed(2));
+
+          ver_saldo();
+        }
+      }
+
+      function fazer_saque() {
+        if (!validar_senha()) return inicio();
+
+        var saque = parseFloat(prompt("Qual o valor para saque?"));
+
+        if (isNaN(saque) || saque <= 0 || saque > saldo) {
+          alert("Operação não autorizada");
+          return inicio();
+        } else {
+          saldo -= saque;
+
+          extrato.push("Saque: R$ -" + saque.toFixed(2));
+
+          ver_saldo();
+        }
+      }
+
+      function fazer_transferencia() {
+        if (!validar_senha()) return inicio();
+
+        var conta = prompt("Informe o número da conta para transferência:");
+
+        if (!/^\d+$/.test(conta)) {
+          alert("Por favor, informe apenas números para a conta.");
+          return fazer_transferencia();
+        }
+
+        var valor = parseFloat(prompt("Qual o valor da transferência?"));
+
+        if (isNaN(valor) || valor <= 0 || valor > saldo) {
+          alert("Operação não autorizada");
+          return inicio();
+        }
+
+        saldo -= valor;
+
+        extrato.push(
+          "Transferência para conta " + conta + ": R$ -" + valor.toFixed(2),
+        );
+
+        alert("Transferência realizada com sucesso!");
+        ver_saldo();
+      }
+      function erro() {
+        alert(
+          "Por favor, informe um número entre 1 a 6:\n\n1.) Saldo\n2.) Extrato\n3.) Saque\n4.) Depósito\n5.) Transferência\n6.) Sair",
+        );
+        inicio();
+      }
+
+      function sair() {
+        var confirma = confirm(nomeUsuario + ", você deseja sair?");
+
+        if (confirma) {
+          alert(nomeUsuario + ", foi um prazer ter você por aqui!");
+          window.close();
+        } else {
+          inicio();
+        }
+      }
+
+      inicio();
+    </script>
+  </head>
+
+  <body></body>
+</html>
